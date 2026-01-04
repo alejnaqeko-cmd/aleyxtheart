@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>aleyxtheart — Dijital Çizim Sipariş</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header id="header" class="header">
+  <div class="container header-navbar">
+    <div id="preloader"><div class="loader">aleyxtheart yükleniyor…</div></div>
+
+    <div class="header-logo"><h2>aleyxtheart</h2></div>
+
+    <nav class="header-menu">
+      <ul>
+        <li><a href="#about">Anasayfa</a></li>
+        <li><a href="referans.html">Referans</a></li>
+        <li><a href="siparis.html">Sipariş</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="container about-content">
+    <div class="about-text">
+      <h1>Hoş Geldin!</h1>
+      <p class="lead">
+        Sevdiklerin için en özel hediyeyi arıyorsan, doğru yerdesin.<br>
+        Kişiye özel dijital portreler — Simpsons, Rick & Morty, Disney, GTA 5, Cartoon ve daha fazlası.
+      </p>
+      <a href="siparis.html" class="btn-primary">Sipariş Ver</a>
+    </div>
+
+    <div class="about-img">
+      <img src="img/Aleyxtheart (2).png" alt="aleyxtheart örnek">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== -->
+<!-- 🟢 JS: SİPARİŞ HESAPLAMA & DOSYA ÖNİZLEME -->
+<!-- ===================== -->
+<script>
+function money(n){
+  return n.toFixed(2).replace('.',',') + ' €';
+}
+</script>
+
+<!-- ===================== -->
+<!-- 🟢 JS: LIGHTBOX (GÖRSELE TIKLAYINCA BÜYÜTME) -->
+<!-- ===================== -->
+<script>
+function openLightbox(el){
+  const lightbox = document.getElementById('lightbox');
+  const img = el.querySelector('img').src;
+  const caption = el.querySelector('.overlay').textContent;
+
+  document.getElementById('lightbox-img').src = img;
+  document.getElementById('lightbox-caption').textContent = caption;
+
+  lightbox.style.display = 'flex';
+}
+
+function closeLightbox(){
+  document.getElementById('lightbox').style.display = 'none';
+}
+</script>
+
+<!-- ===================== -->
+<!-- 🟢 JS: PRELOADER + FADE-IN -->
+<!-- ===================== -->
+<script>
+window.addEventListener('load', () => {
+  const pre = document.getElementById('preloader');
+  if(pre) pre.style.display = 'none';
+
+  document.body.classList.add('loaded');
+});
+</script>
+
+</body>
+</html>
+
+

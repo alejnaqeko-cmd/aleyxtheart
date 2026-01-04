@@ -1,0 +1,218 @@
+<section id="orders" class="orders-section">
+  <!--Sipariş bölümü ana kapsayıcı -->
+  <link rel="stylesheet" href="style.css">
+
+  <div class="container orders-grid">
+
+    <!--SOL PANEL: SİPARİŞ FORMU -->
+    <div class="order-panel">
+      <h3>Sipariş Oluştur</h3>
+      <p class="small-muted">
+        Tarz seç, referanslarını ekle, e-posta ve adını gir.
+        Siparişe başlamadan önce toplamın %50'si (ön ödeme) alınır.
+      </p>
+
+      <!--Form gönderildiğinde handleSubmit çalışır -->
+      <form id="orderForm">
+
+
+        <!--Çizim tarzı seçimi -->
+        <label>Çizim Tarzı</label>
+        <select id="style" required onchange="recalc()">
+          <option value="">— Stil seç —</option>
+          <option value="Simpsons" data-price="10">Simpsons — 10€</option>
+          <option value="Rick" data-price="12">Rick & Morty — 12€</option>
+          <option value="Disney" data-price="15">Disney — 15€</option>
+        </select>
+
+        <!-- Kişi sayısı -->
+        <label>Kaç Kişilik?</label>
+        <input id="persons" type="number" min="1" value="1" onchange="recalc()" required />
+
+        <!--Ekstra hizmetler -->
+        <label>Ekstralar</label>
+        <div class="checkboxes">
+          <label><input type="checkbox" id="bg" onchange="recalc()"> Özel arka plan (+5€)</label>
+          <label><input type="checkbox" id="rush" onchange="recalc()"> Express teslimat (+8€)</label>
+          <label><input type="checkbox" id="source" onchange="recalc()"> Katmanlı PSD/AI (+6€)</label>
+        </div>
+
+        <!--Referans görseller -->
+        <label>Referans Fotoğraflar</label>
+        <input id="refsUpload" type="file" accept="image/*" multiple onchange="handleFiles(event)">
+        <div id="filePreview" class="file-preview"></div>
+
+        <!--Notlar -->
+        <label>Ekstra Notlar</label>
+        <textarea id="notes" rows="3"></textarea>
+
+        <!--İletişim bilgileri -->
+        <div class="row">
+          <div style="flex:1">
+            <label>E-posta</label>
+            <input id="email" type="email" required>
+          </div>
+          <div style="flex:1">
+            <label>Ad Soyad</label>
+            <input id="name" type="text" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Siparişi Onayla</button>
+      </form>
+    </div>
+
+    <!--SAĞ PANEL: SİPARİŞ ÖZETİ -->
+    <aside class="summary-panel">
+      <h3>Sipariş Özeti</h3>
+
+      <div class="summary-row"><span>Tarz</span><span id="summaryStyle">—</span></div>
+      <div class="summary-row"><span>Kişi</span><span id="summaryPersons">1</span></div>
+      <div class="summary-row"><span>Ekstralar</span><span id="summaryExtras">—</span></div>
+
+      <hr>
+
+      <!--Toplam fiyat -->
+      <div class="summary-row total">
+        <span>Toplam</span><span id="summaryTotal">0 €</span>
+        </div>
+  
+        <!-- Kredi Kartı Bilgileri -->
+<h4>Kart Bilgileri</h4>
+<div class="card-fields">
+  <label>Kart Üzerindeki İsim</label>
+  <input type="text" id="cardName" placeholder="Ad Soyad" required>
+
+  <label>Kart Numarası</label>
+  <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+
+  <div class="card-row">
+    <div style="flex:1">
+      <label>Son Kullanma Tarihi</label>
+      <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+    </div>
+    <div style="flex:1">
+      <label>CVV</label>
+      <input type="text" id="cardCVV" placeholder="123" maxlength="4" required>
+    </div>
+  </div>
+</div>
+
+    
+  </div>
+</section>
+
+<!-- ===================== -->
+<!-- JS: FİYAT HESAPLAMA -->
+<!-- ===================== -->
+<script>
+  //Sayıyı € formatına çevirir
+  function money(n){
+    return n.toFixed(2).replace('.', ',') + ' €';
+  }
+
+  // Seçilen çizim tarzını ve fiyatını alır
+  function getSelectedStyle(){
+    const sel = document.getElementById('style');
+    const opt = sel.options[sel.selectedIndex];
+    if(!opt) return { id:'', price:0 };
+    return { id: opt.value, price: Number(opt.dataset.price || 0) };
+  }
+
+  //Toplam ve ön ödeme hesaplar
+  function recalc(){
+    const s = getSelectedStyle();
+    const persons = Math.max(1, Number(document.getElementById('persons').value));
+    let total = s.price * persons;
+
+    const extras = [];
+    if(bg.checked){ total += 5; extras.push('Özel arka plan'); }
+    if(rush.checked){ total += 8; extras.push('Express'); }
+    if(source.checked){ total += 6; extras.push('PSD/AI'); }
+
+    summaryStyle.textContent = s.id || '—';
+    summaryPersons.textContent = persons;
+    summaryExtras.textContent = extras.join(', ') || '—';
+    summaryTotal.textContent = money(total);
+    summaryDeposit.textContent = money(total * 0.5);
+
+    return { total, deposit: total * 0.5 };
+  }
+
+  recalc(); //Sayfa açıldığında ilk hesaplama
+</script>
+
+<!-- ===================== -->
+<!--JS: DOSYA ÖNİZLEME -->
+<!-- ===================== -->
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+
+  const order = {
+    style: style.value,
+    persons: persons.value,
+    extras: {
+      bg: bg.checked,
+      rush: rush.checked,
+      source: source.checked
+    },
+    email: email.value,
+    name: name.value,
+    date: new Date().toISOString()
+  };
+
+  // 🟢 Teslim tarihi = 3 gün sonrası
+  const delivery = new Date();
+  delivery.setDate(delivery.getDate() + 3);
+  order.deliveryDate = delivery.toISOString();
+
+  // 🟢 Siparişi kaydet
+  localStorage.setItem("order", JSON.stringify(order));
+
+  // 🟢 Onay sayfasına geç
+  window.location.href = "siparis-onay.html";
+}
+
+function payNow(){
+  alert("Gerçek ödeme için backend gerekir.");
+}
+</script>
+
+<!-- ===================== -->
+<!-- JS: FORM GÖNDERME (DEMO) -->
+<!-- ===================== -->
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+
+  const order = {
+    style: style.value,
+    persons: persons.value,
+    extras: {
+      bg: bg.checked,
+      rush: rush.checked,
+      source: source.checked
+    },
+    email: email.value,
+    name: name.value,
+    date: new Date().toISOString()
+  };
+
+  const delivery = new Date();
+  delivery.setDate(delivery.getDate() + 3);
+  order.deliveryDate = delivery.toISOString();
+
+  localStorage.setItem("order", JSON.stringify(order));
+
+  window.location.href = "siparis-onay.html";
+}
+
+function payNow(){
+  alert("Gerçek ödeme için backend gerekir.");
+}
+</script>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", handleSubmit);
+</script>

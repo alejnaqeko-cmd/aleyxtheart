@@ -1,0 +1,27 @@
+  <!-- PORTFOLIO (senin yüklediğin resimlerle çalışır) -->
+ <section id="portfolio" class="portfolio-section">
+  <div class="container">
+     <link rel="stylesheet" href="style.css">
+    <h2 class="section-title">Referans Çalışmalar</h2>
+    <div class="portfolio">
+      <div class="portfolio-item" onclick="openLightbox(this)">
+        <img src="img/0ED478AD-DC3A-4B57-A468-F0D3A0BCD98F.jpeg" alt="Simpsons">
+        <div class="overlay">SIMPSONS</div>
+      </div>
+      <div class="portfolio-item" onclick="openLightbox(this)">
+        <img src="img/IMG_7603.jpeg" alt="Disney">
+        <div class="overlay">Disney</div>
+      </div>
+      <div class="portfolio-item" onclick="openLightbox(this)">
+        <img src="img/76284296-BF1A-489D-B506-5F3B2957C2A7.jpeg" alt="Rick & Morty">
+        <div class="overlay">RICK & MORTY</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="">
+<div id="lightbox-caption"></div>
+  </div>
+</section>

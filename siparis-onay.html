@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Sipariş Onaylandı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="container" style="padding:60px; text-align:center">
+    <h1>Sipariş Onaylandı — aleyxtheart</h1>
+    <p>Teşekkürler, siparişiniz başarıyla alındı.</p>
+
+    <p id="deliveryDate" style="margin-top:20px; font-size:18px"></p>
+
+    <div style="margin-top:40px">
+      <button class="btn-primary" onclick="goHome()">Ana Sayfaya Dön</button>
+
+      <!-- İPTAL BUTONU -->
+      <button
+        style="margin-left:15px; background:#fff; color:#000; border:1px solid #000; padding:12px 18px; border-radius:10px; cursor:pointer"
+        onclick="cancelOrder()">
+        Siparişi İptal Et
+      </button>
+    </div>
+
+    <p id="cancelMessage" style="margin-top:25px; color:red; font-weight:600"></p>
+  </section>
+
+<script>
+  const order = JSON.parse(localStorage.getItem("order"));
+
+  if (!order) {
+    document.body.innerHTML = "<h2 style='text-align:center'>Sipariş bulunamadı.</h2>";
+  } else {
+    const date = new Date(order.deliveryDate);
+    document.getElementById("deliveryDate").textContent =
+      "📦 Tahmini teslim tarihi: " + date.toLocaleDateString("tr-TR");
+  }
+
+  function cancelOrder(){
+    if(confirm("Siparişi iptal etmek istediğinize emin misiniz?")){
+      localStorage.removeItem("order");
+      document.getElementById("cancelMessage").textContent =
+        "❌ Sipariş iptal edildi.";
+    }
+  }
+
+  function goHome(){
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>
+
